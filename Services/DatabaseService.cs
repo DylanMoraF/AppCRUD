@@ -14,7 +14,6 @@ namespace AppCRUD.Services
         private string GetDatabasePath()
         {
             string dbName = "MiBaseDatos.db3";
-            // LocalApplicationData asegura que se guarde en el almacenamiento privado de la app
             return Path.Combine(FileSystem.AppDataDirectory, dbName);
         }
 
@@ -24,10 +23,8 @@ namespace AppCRUD.Services
             if (_connection != null)
                 return;
 
-            // Creamos la conexión con la ruta del dispositivo
             _connection = new SQLiteAsyncConnection(GetDatabasePath());
 
-            // Crea la tabla automáticamente si no existe en el archivo
             await _connection.CreateTableAsync<Producto>();
         }
 
