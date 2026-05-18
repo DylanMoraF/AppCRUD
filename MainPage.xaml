@@ -1,0 +1,153 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppCRUD.MainPage">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- TARJETA DEL FORMULARIO -->
+            <Border StrokeShape="RoundRectangle 12"
+                Stroke="#E2E8F0"
+                BackgroundColor="White"
+                Padding="15"
+                Margin="0,0,0,10">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.05" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="15">
+                    <Label x:Name="FormTitleLabel" 
+                       Text="Agregar Nuevo Producto" 
+                       FontSize="18" 
+                       FontAttributes="Bold" 
+                       TextColor="#1E293B" />
+
+                    <!-- Campo Nombre -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Nombre del Producto" FontSize="12" TextColor="#64748B" FontAttributes="Bold" />
+                        <Entry x:Name="NombreEntry" 
+                           Placeholder="Ej. Teclado Mecánico" 
+                           BackgroundColor="#F8FAFC" 
+                           TextColor="#1E293B" />
+                    </VerticalStackLayout>
+
+                    <!-- Fila de Precio y Stock -->
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+                        <!-- Campo Precio -->
+                        <VerticalStackLayout Grid.Column="0" Spacing="5">
+                            <Label Text="Precio ($)" FontSize="12" TextColor="#64748B" FontAttributes="Bold" />
+                            <Entry x:Name="PrecioEntry" 
+                               Placeholder="0.00" 
+                               Keyboard="Numeric" 
+                               BackgroundColor="#F8FAFC" 
+                               TextColor="#1E293B" />
+                        </VerticalStackLayout>
+
+                        <!-- Campo Stock -->
+                        <VerticalStackLayout Grid.Column="1" Spacing="5">
+                            <Label Text="Stock" FontSize="12" TextColor="#64748B" FontAttributes="Bold" />
+                            <Entry x:Name="StockEntry" 
+                               Placeholder="0" 
+                               Keyboard="Numeric" 
+                               BackgroundColor="#F8FAFC" 
+                               TextColor="#1E293B" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Botones de Acción -->
+                    <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10" Margin="0,10,0,0">
+                        <Button x:Name="SaveButton"
+                            Grid.Column="0"
+                            Text="Guardar Producto" 
+                            Clicked="OnSaveClicked" 
+                            BackgroundColor="#4F46E5" 
+                            TextColor="White" 
+                            CornerRadius="8" 
+                            FontAttributes="Bold" />
+
+                        <Button x:Name="CancelButton"
+                            Grid.Column="1"
+                            Text="Cancelar" 
+                            Clicked="OnCancelClicked" 
+                            BackgroundColor="#E2E8F0" 
+                            TextColor="#475569" 
+                            CornerRadius="8" 
+                            IsVisible="False" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- SECCIÓN DE LISTADO -->
+            <Label Text="Listado de Productos" 
+               FontSize="18" 
+               FontAttributes="Bold" 
+               TextColor="#1E293B" 
+               Margin="5,10,0,0" />
+
+            <!-- Mensaje cuando no hay datos -->
+            <Label x:Name="EmptyStateLabel"
+               Text="No hay productos registrados aún."
+               TextColor="#94A3B8"
+               HorizontalOptions="Center"
+               Margin="0,20,0,0"
+               IsVisible="False" />
+
+            <!-- Contenedor de la lista -->
+            <CollectionView x:Name="ProductosCollection">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border StrokeShape="RoundRectangle 10"
+                            Stroke="#E2E8F0"
+                            BackgroundColor="White"
+                            Padding="15"
+                            Margin="0,5,0,5">
+                            <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto">
+
+                                <!-- Información del Producto -->
+                                <VerticalStackLayout Grid.Column="0" Grid.Row="0" Spacing="2">
+                                    <Label Text="{Binding Nombre}" 
+                                       FontSize="16" 
+                                       FontAttributes="Bold" 
+                                       TextColor="#1E293B" />
+                                    <HorizontalStackLayout Spacing="15">
+                                        <Label Text="{Binding Precio, StringFormat='${0:F2}'}" 
+                                           TextColor="#059669" 
+                                           FontAttributes="Bold" />
+                                        <Label Text="{Binding Stock, StringFormat='Stock: {0}'}" 
+                                           TextColor="#64748B" />
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+
+                                <!-- Botones de Editar y Eliminar -->
+                                <HorizontalStackLayout Grid.Column="1" Grid.Row="0" Spacing="10" VerticalOptions="Center">
+                                    <!-- Botón Editar -->
+                                    <ImageButton Source="pencil_icon.png" 
+                                             CommandParameter="{Binding .}"
+                                             Clicked="OnEditClicked"
+                                             HeightRequest="35"
+                                             WidthRequest="35"
+                                             Padding="8"
+                                             CornerRadius="5"
+                                             BackgroundColor="#0D6EFD" />
+
+                                    <!-- Botón Eliminar -->
+                                    <ImageButton Source="trash_icon.png" 
+                                             CommandParameter="{Binding .}"
+                                             Clicked="OnDeleteClicked"
+                                             HeightRequest="35"
+                                             WidthRequest="35"
+                                             Padding="8"
+                                             CornerRadius="5"
+                                             BackgroundColor="#DC3545" />
+                                </HorizontalStackLayout>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
